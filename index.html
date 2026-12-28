@@ -1,0 +1,1728 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#04060d" />
+  <title>Happy Birthday My Love ❤️</title>
+  <meta name="description" content="A special birthday surprise for Muhammad — 2 January." />
+
+  <!-- Open Graph / WhatsApp Link Preview (replace domain with your live Vercel URL after deploy) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Happy Birthday My Love ❤️" />
+  <meta property="og:title" content="Happy Birthday My Love ❤️" />
+  <meta property="og:description" content="A special birthday surprise for Muhammad — 2 January." />
+  <meta property="og:url" content="https://muhammad-birthday.vercel.app/" />
+  <meta property="og:image" content="https://muhammad-birthday.vercel.app/assets/images/og-card.jpg" />
+  <meta property="og:image:secure_url" content="https://muhammad-birthday.vercel.app/assets/images/og-card.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Happy Birthday My Love ❤️" />
+
+  <!-- Large Preview Card Support (X / Telegram / Social Apps) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Happy Birthday My Love ❤️" />
+  <meta name="twitter:description" content="A special birthday surprise for Muhammad — 2 January." />
+  <meta name="twitter:image" content="https://muhammad-birthday.vercel.app/assets/images/og-card.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    @property --angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    :root {
+      --bg: #04060d;
+      --ivory: #f6f0e6;
+      --champagne: #d8ba7d;
+      --slate: #a4b0c6;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(216, 186, 125, 0.28) transparent;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(216, 186, 125, 0.28);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(216, 186, 125, 0.5); }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background: var(--bg);
+      color: var(--ivory);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.is-closed {
+      cursor: pointer;
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* Fullscreen 3D Space, Cream/Red/White Box & Slow-Mo BOOM */
+    #world {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      pointer-events: none;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, transparent 52%, rgba(2, 4, 10, 0.52) 100%);
+    }
+
+    /* Fullscreen 3D Space Photo Tunnel — runs directly BEHIND text across whole screen */
+    #tunnel-stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 6;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    #tunnel-stage.active { opacity: 1; }
+
+    .tunnel-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 260px;
+      height: 346px;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* Thin animated muted multi-color shining border (2px) */
+    .photo-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 2px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3));
+      background: conic-gradient(
+        from var(--angle),
+        var(--c1),
+        var(--c2),
+        var(--c3),
+        var(--c1)
+      );
+      animation: borderSpin var(--spin-dur, 10s) linear infinite;
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.65),
+        0 0 22px var(--glow);
+    }
+
+    @keyframes borderSpin {
+      to { --angle: 360deg; }
+    }
+
+    .card-surface {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--fb-bg);
+    }
+
+    .card-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      display: block;
+    }
+    .card-photo.is-loaded { opacity: 1; }
+
+    .card-fallback {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 38%, var(--fb-halo) 0%, transparent 56%),
+        var(--fb-bg);
+      transition: opacity 0.5s ease;
+    }
+    .card-fallback::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 22% 24%, rgba(255,255,255,0.42) 50%, transparent 51%),
+        radial-gradient(1px 1px at 78% 18%, rgba(246,240,230,0.38) 50%, transparent 51%),
+        radial-gradient(1.4px 1.4px at 62% 52%, rgba(216,186,125,0.42) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 84% 66%, rgba(216,186,125,0.32) 50%, transparent 51%);
+    }
+    .card-fallback.is-hidden { opacity: 0; }
+
+    .card-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36%;
+      background: linear-gradient(to top, rgba(4, 6, 13, 0.85) 0%, rgba(4, 6, 13, 0.25) 55%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .card-line {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .card-line::before {
+      content: "";
+      display: block;
+      width: 34px;
+      height: 1px;
+      margin: 0 auto 6px;
+      background: rgba(216, 186, 125, 0.55);
+    }
+    .card-line span {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      color: #f8f2e8;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+    }
+
+    /* Minimal Top Bar — ONLY music toggle icon on top right */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: max(16px, env(safe-area-inset-top)) 20px 10px;
+      pointer-events: none;
+    }
+
+    .music-btn {
+      pointer-events: auto;
+      background: none;
+      border: 0;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      color: rgba(246, 240, 230, 0.62);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: color 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+    }
+    .music-btn:focus,
+    .music-btn:active {
+      outline: none;
+    }
+    .music-btn:focus-visible {
+      box-shadow: 0 0 0 1.5px rgba(216, 186, 125, 0.55);
+    }
+    .music-btn:hover {
+      color: rgba(246, 240, 230, 0.92);
+      transform: scale(1.06);
+    }
+    .music-btn svg { width: 22px; height: 22px; display: block; }
+    .music-btn .waves { opacity: 0; transition: opacity 0.25s ease; }
+    .music-btn .slash { opacity: 1; transition: opacity 0.25s ease; }
+    .music-btn.is-playing {
+      color: var(--champagne);
+      filter: drop-shadow(0 0 8px rgba(216, 186, 125, 0.48));
+    }
+    .music-btn.is-playing:hover {
+      color: #f0d7a2;
+    }
+    .music-btn.is-playing .waves { opacity: 1; }
+    .music-btn.is-playing .slash { opacity: 0; }
+
+    /* Intro tap cue */
+    .intro-cue {
+      position: fixed;
+      left: 50%;
+      bottom: max(9dvh, env(safe-area-inset-bottom) + 24px);
+      transform: translateX(-50%);
+      z-index: 20;
+      text-align: center;
+      pointer-events: none;
+      width: 90%;
+      transition: opacity 0.45s ease, transform 0.6s ease;
+    }
+    .intro-cue.hide { opacity: 0; transform: translate(-50%, 14px); }
+    .intro-cue p {
+      margin: 0;
+      font-family: "Cinzel", serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      animation: softPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.46; }
+      50% { opacity: 0.96; }
+    }
+
+    .scroll-hint {
+      position: fixed;
+      left: 50%;
+      bottom: max(16px, env(safe-area-inset-bottom) + 10px);
+      transform: translateX(-50%);
+      z-index: 30;
+      font-family: "Cinzel", serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--slate);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+    .scroll-hint.show { opacity: 0.82; animation: softPulse 2.8s ease-in-out infinite; }
+    .scroll-hint.gone { opacity: 0 !important; animation: none; }
+
+    .progress-line {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      height: 1.5px;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(216, 186, 125, 0.32), var(--ivory));
+      z-index: 45;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .progress-line.show { opacity: 1; }
+
+    /* Spacious slow scroll track (1080dvh) */
+    #scroll-spacer {
+      position: relative;
+      width: 100%;
+      height: 1080dvh;
+      display: none;
+    }
+    #scroll-spacer.active { display: block; }
+
+    /* 100% TRANSPARENT fullscreen text layer floating directly OVER the 3D photo space */
+    #story-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 15;
+      pointer-events: none;
+      display: none;
+      background: transparent;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+    #story-overlay.active { display: block; }
+
+    /* Zero background, zero blur, zero box, zero border — images show 100% clearly behind text */
+    .chapter {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(92vw, 520px);
+      padding: 12px 20px;
+      text-align: center;
+      opacity: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      will-change: transform, opacity;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* Clean, simple, easy-to-read top title style */
+    .script {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.38rem, 4.8vw, 1.95rem);
+      letter-spacing: 0.06em;
+      color: #ebd094;
+      line-height: 1.25;
+      margin-bottom: 4px;
+      text-shadow:
+        0 2px 12px rgba(0, 0, 0, 0.92),
+        0 1px 3px rgba(0, 0, 0, 0.95);
+      will-change: opacity, transform, filter;
+    }
+
+    .display {
+      margin: 0;
+      font-family: "Cinzel", serif;
+      font-size: clamp(1.9rem, 8.2vw, 3.45rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: 0.08em;
+      background: linear-gradient(180deg, #fffdf8 0%, #dfc082 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter:
+        drop-shadow(0 3px 14px rgba(0, 0, 0, 0.94))
+        drop-shadow(0 1px 3px rgba(0, 0, 0, 0.98));
+      will-change: opacity, transform, letter-spacing;
+    }
+
+    .verse {
+      margin: 16px auto 0;
+      font-size: clamp(1.06rem, 4vw, 1.32rem);
+      line-height: 1.66;
+      color: #fffaf2;
+      font-weight: 500;
+      font-style: italic;
+      text-shadow:
+        0 2px 14px rgba(0, 0, 0, 0.95),
+        0 1px 4px rgba(0, 0, 0, 0.98),
+        0 0 22px rgba(0, 0, 0, 0.65);
+    }
+
+    .verse-sub {
+      margin: 12px auto 0;
+      font-size: clamp(0.98rem, 3.65vw, 1.2rem);
+      line-height: 1.58;
+      color: rgba(250, 244, 234, 0.95);
+      font-weight: 500;
+      font-style: italic;
+      text-shadow:
+        0 2px 14px rgba(0, 0, 0, 0.95),
+        0 1px 4px rgba(0, 0, 0, 0.98),
+        0 0 20px rgba(0, 0, 0, 0.62);
+    }
+
+    /* Non-breaking words with per-character smooth typing fade-in */
+    .tw-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .tw-ch {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(5px);
+      filter: blur(2.5px);
+      transition: opacity 0.24s ease, transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease, color 0.35s ease;
+    }
+    .tw-ch.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+    .tw-ch.is-tip {
+      color: #fff7e0;
+      text-shadow:
+        0 0 12px rgba(216, 186, 125, 0.8),
+        0 1px 4px rgba(0, 0, 0, 0.98);
+    }
+
+    /* Sleek thin champagne typing caret — negative right margin avoids layout shift */
+    .typing-caret {
+      display: inline-block;
+      width: 1.6px;
+      height: 0.92em;
+      margin-left: 1px;
+      margin-right: -2.6px;
+      vertical-align: -0.1em;
+      background: var(--champagne);
+      opacity: 0;
+      box-shadow: 0 0 8px rgba(216, 186, 125, 0.85);
+      animation: caretBlink 0.78s steps(2, start) infinite;
+    }
+    .typing-caret.is-active { opacity: 0.96; }
+
+    @keyframes caretBlink {
+      0%, 49% { opacity: 0.96; }
+      50%, 100% { opacity: 0.12; }
+    }
+
+    .subline {
+      margin: 18px 0 0;
+      font-family: "Cinzel", serif;
+      font-size: clamp(0.6rem, 2.35vw, 0.68rem);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #ebd094;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+      transition: opacity 0.75s ease, transform 0.75s ease;
+      transform: translateY(8px);
+    }
+    .subline.is-shown { opacity: 0.95; transform: translateY(0); }
+
+    .final-sign {
+      margin-top: 16px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.35rem, 4.6vw, 1.75rem);
+      letter-spacing: 0.03em;
+      color: #fffaf2;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .final-sign.is-shown { opacity: 1; transform: translateY(0); }
+
+    .replay-link {
+      display: inline-block;
+      margin-top: 16px;
+      background: none;
+      border: 0;
+      padding: 5px 0;
+      color: var(--ivory);
+      font-family: "Cinzel", serif;
+      font-size: 0.64rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+      cursor: pointer;
+      border-bottom: 1px solid rgba(216, 186, 125, 0.55);
+      opacity: 0;
+      transition: opacity 0.75s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    .replay-link.is-shown { opacity: 0.92; }
+    .replay-link:hover { color: var(--champagne); border-color: var(--champagne); }
+
+    @media (max-height: 540px) {
+      .script { font-size: clamp(1.15rem, 3.6vw, 1.5rem); }
+      .display { font-size: clamp(1.55rem, 5.2vw, 2.25rem); }
+      .verse { font-size: 0.96rem; line-height: 1.5; margin-top: 8px; }
+      .verse-sub { font-size: 0.9rem; line-height: 1.44; margin-top: 6px; }
+      .subline { margin-top: 10px; }
+    }
+  </style>
+</head>
+<body class="is-closed">
+  <canvas id="world"></canvas>
+  <div class="vignette"></div>
+
+  <div id="tunnel-stage" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button id="soundToggle" class="music-btn" type="button" aria-label="Toggle music" aria-pressed="false" title="Music On / Off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V6l10-2v12"></path>
+        <circle cx="6.5" cy="18" r="2.5"></circle>
+        <circle cx="16.5" cy="16" r="2.5"></circle>
+        <g class="waves">
+          <path d="M21 5.5c1.1 1.2 1.1 3.1 0 4.3"></path>
+        </g>
+        <line class="slash" x1="3" y1="3" x2="21" y2="21"></line>
+      </svg>
+    </button>
+  </header>
+
+  <div id="introCue" class="intro-cue">
+    <p>Tap to open</p>
+  </div>
+
+  <div id="scrollHint" class="scroll-hint">Scroll down</div>
+  <div id="progressLine" class="progress-line"></div>
+
+  <div id="story-overlay">
+    <section class="chapter" data-ch="0">
+      <span class="script">Happy Birthday</span>
+      <h1 class="display">Muhammad</h1>
+      <p class="verse type-source" data-text="Today, 2 January, is a very special day. It is the day Allah brought you into this world, and later into my life."></p>
+      <p class="verse-sub type-source" data-text="My days are happier and better because of you."></p>
+      <p class="subline">With all my love · Your Wife</p>
+    </section>
+
+    <section class="chapter" data-ch="1">
+      <span class="script">My Prayers for You</span>
+      <h2 class="display">Health &amp; Peace</h2>
+      <p class="verse type-source" data-text="In every prayer, I ask for you first. I pray that Allah blesses your life, keeps you healthy, and removes all your worries."></p>
+      <p class="verse-sub type-source" data-text="May every door you hope for open with ease and peace."></p>
+    </section>
+
+    <section class="chapter" data-ch="2">
+      <span class="script">Every Single Day</span>
+      <h2 class="display">My Strength</h2>
+      <p class="verse type-source" data-text="You always work so hard and take care of everything without complaining. I see every effort you make and the kindness in your heart."></p>
+      <p class="verse-sub type-source" data-text="Being with you makes me feel truly safe and loved."></p>
+    </section>
+
+    <section class="chapter" data-ch="3">
+      <span class="script">Simple Moments</span>
+      <h2 class="display">Thank You</h2>
+      <p class="verse type-source" data-text="Thank you for being patient on hard days, for making me smile on simple evenings, and for loving me in all the little ways that matter."></p>
+      <p class="verse-sub type-source" data-text="Life with you is the best gift I have ever received."></p>
+    </section>
+
+    <section class="chapter" data-ch="4">
+      <span class="script">Looking Ahead</span>
+      <h2 class="display">Best Wishes</h2>
+      <p class="verse type-source" data-text="As your new year starts today, I wish that all your dreams come true at the right time, and that every morning brings you real happiness."></p>
+      <p class="verse-sub type-source" data-text="The best days of your life are still ahead."></p>
+    </section>
+
+    <section class="chapter" data-ch="5">
+      <span class="script">Today and Always</span>
+      <h2 class="display">2 January</h2>
+      <p class="verse type-source" data-text="If I had to choose again, I would still pick you every single time. Happy Birthday, my love."></p>
+      <div class="final-sign">Always yours, your wife</div>
+      <button id="replayBtn" class="replay-link" type="button">Watch again</button>
+    </section>
+  </div>
+
+  <div id="scroll-spacer"></div>
+
+  <audio id="bgm" src="assets/audio/bgm.mp3" loop preload="metadata"></audio>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+    import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+    // =========================================================================
+    //  FULLSCREEN 3D SPACE PHOTO TUNNEL (HTML <img> — works on file:// & servers)
+    //  Put images in: assets/images/ (hero.jpg, mem1..mem6.jpg OR 1..7.jpg)
+    //  fx/fy = relative offset inside visible 3D screen space behind text
+    // =========================================================================
+    const CARDS = [
+      {
+        names: ["hero", "1"],
+        line: "You are my whole world",
+        c1: "#d8b878", c2: "#f7eedb", c3: "#9f7e43", glow: "rgba(216,184,120,0.22)",
+        fbBg: "linear-gradient(160deg, #161f33 0%, #090c16 100%)", fbHalo: "rgba(216,184,120,0.18)",
+        z: 0.0, fxDesk: -0.22, fyDesk: 0.05, fxMob: -0.14, fyMob: 0.08, rotY: 14, rotZ: -3.5, spin: "9.5s"
+      },
+      {
+        names: ["mem1", "2"],
+        line: "I feel so safe with you",
+        c1: "#c98f87", c2: "#f2deda", c3: "#8e5f5a", glow: "rgba(201,143,135,0.20)",
+        fbBg: "linear-gradient(160deg, #25191d 0%, #0b080b 100%)", fbHalo: "rgba(201,143,135,0.18)",
+        z: -6.8, fxDesk: 0.22, fyDesk: -0.05, fxMob: 0.14, fyMob: -0.08, rotY: -14, rotZ: 3.4, spin: "10.5s"
+      },
+      {
+        names: ["mem2", "3"],
+        line: "Always in my prayers",
+        c1: "#83a9cf", c2: "#e1edf8", c3: "#4f7296", glow: "rgba(131,169,207,0.20)",
+        fbBg: "linear-gradient(160deg, #131f2e 0%, #070b12 100%)", fbHalo: "rgba(131,169,207,0.18)",
+        z: -13.6, fxDesk: -0.20, fyDesk: -0.06, fxMob: -0.12, fyMob: 0.11, rotY: 15, rotZ: -3.2, spin: "11s"
+      },
+      {
+        names: ["mem3", "4"],
+        line: "So thankful for you",
+        c1: "#74aba0", c2: "#d8eee9", c3: "#48746c", glow: "rgba(116,171,160,0.18)",
+        fbBg: "linear-gradient(160deg, #122120 0%, #060d0e 100%)", fbHalo: "rgba(116,171,160,0.16)",
+        z: -20.4, fxDesk: 0.21, fyDesk: 0.06, fxMob: 0.12, fyMob: -0.05, rotY: -15, rotZ: 3.4, spin: "10s"
+      },
+      {
+        names: ["mem4", "5"],
+        line: "My peace and happiness",
+        c1: "#9f90c6", c2: "#e6e0f3", c3: "#6b5d8f", glow: "rgba(159,144,198,0.20)",
+        fbBg: "linear-gradient(160deg, #1b182a 0%, #080710 100%)", fbHalo: "rgba(159,144,198,0.17)",
+        z: -27.2, fxDesk: -0.21, fyDesk: 0.04, fxMob: -0.13, fyMob: 0.06, rotY: 14, rotZ: -3.6, spin: "11.5s"
+      },
+      {
+        names: ["mem5", "6"],
+        line: "I love your smile",
+        c1: "#cfa06a", c2: "#f4e5cf", c3: "#946b3b", glow: "rgba(207,160,106,0.20)",
+        fbBg: "linear-gradient(160deg, #241b13 0%, #0b0907 100%)", fbHalo: "rgba(207,160,106,0.18)",
+        z: -34.0, fxDesk: 0.20, fyDesk: -0.04, fxMob: 0.13, fyMob: -0.07, rotY: -14, rotZ: 3.2, spin: "9.8s"
+      },
+      {
+        names: ["mem6", "7"],
+        line: "Happy birthday, my love",
+        c1: "#d8ba82", c2: "#f5dfd9", c3: "#9e7b56", glow: "rgba(216,186,130,0.22)",
+        fbBg: "linear-gradient(160deg, #1f1b24 0%, #08080e 100%)", fbHalo: "rgba(216,186,130,0.18)",
+        z: -40.8, fxDesk: 0.0, fyDesk: 0.0, fxMob: 0.0, fyMob: 0.0, rotY: 0, rotZ: 0.0, spin: "10.2s"
+      }
+    ];
+
+    const EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG", ".WEBP"];
+    const tunnelStage = document.getElementById("tunnel-stage");
+
+    function loadFirstValidImage(names, imgEl, fallbackEl) {
+      const candidates = [];
+      names.forEach((name) => {
+        EXTENSIONS.forEach((ext) => candidates.push(`assets/images/${name}${ext}`));
+      });
+      let idx = 0;
+      const tryNext = () => {
+        if (idx >= candidates.length) {
+          console.info(`[Birthday] Photo not found for "${names[0]}". Put it in assets/images/${names[0]}.jpg`);
+          return;
+        }
+        const src = candidates[idx++];
+        const probe = new Image();
+        probe.onload = () => {
+          imgEl.src = src;
+          imgEl.classList.add("is-loaded");
+          fallbackEl.classList.add("is-hidden");
+        };
+        probe.onerror = tryNext;
+        probe.src = src;
+      };
+      tryNext();
+    }
+
+    const tunnelEntries = CARDS.map((card, i) => {
+      const el = document.createElement("div");
+      el.className = "tunnel-card";
+
+      const frame = document.createElement("div");
+      frame.className = "photo-card";
+      frame.style.setProperty("--c1", card.c1);
+      frame.style.setProperty("--c2", card.c2);
+      frame.style.setProperty("--c3", card.c3);
+      frame.style.setProperty("--glow", card.glow);
+      frame.style.setProperty("--spin-dur", card.spin);
+
+      const surface = document.createElement("div");
+      surface.className = "card-surface";
+      surface.style.setProperty("--fb-bg", card.fbBg);
+      surface.style.setProperty("--fb-halo", card.fbHalo);
+
+      const fallback = document.createElement("div");
+      fallback.className = "card-fallback";
+
+      const img = document.createElement("img");
+      img.className = "card-photo";
+      img.alt = card.line;
+      img.decoding = "async";
+
+      const scrim = document.createElement("div");
+      scrim.className = "card-scrim";
+
+      const lineBox = document.createElement("div");
+      lineBox.className = "card-line";
+      const lineText = document.createElement("span");
+      lineText.textContent = card.line;
+      lineBox.appendChild(lineText);
+
+      surface.append(fallback, img, scrim, lineBox);
+      frame.appendChild(surface);
+      el.appendChild(frame);
+      tunnelStage.appendChild(el);
+
+      loadFirstValidImage(card.names, img, fallback);
+
+      return {
+        el,
+        card,
+        targetPos: new THREE.Vector3(0, 0, card.z),
+        rotY: card.rotY,
+        rotZ: card.rotZ,
+        phase: i * 1.17 + 0.4
+      };
+    });
+
+    // =========================================================================
+    //  PER-CHARACTER TYPING DOM (non-breaking words, exact letter-by-letter caret)
+    // =========================================================================
+    const chapterEls = Array.from(document.querySelectorAll(".chapter"));
+    const chapterStates = chapterEls.map((el) => {
+      const scriptEl = el.querySelector(".script");
+      const displayEl = el.querySelector(".display");
+      const sublineEl = el.querySelector(".subline");
+      const signEl = el.querySelector(".final-sign");
+      const replayEl = el.querySelector(".replay-link");
+      const sources = Array.from(el.querySelectorAll(".type-source"));
+      const chars = [];
+
+      const caret = document.createElement("span");
+      caret.className = "typing-caret";
+
+      sources.forEach((p) => {
+        const text = p.dataset.text || "";
+        const words = text.split(" ");
+        words.forEach((word, wIdx) => {
+          const wSpan = document.createElement("span");
+          wSpan.className = "tw-word";
+          for (const ch of word) {
+            const cSpan = document.createElement("span");
+            cSpan.className = "tw-ch";
+            cSpan.textContent = ch;
+            wSpan.appendChild(cSpan);
+            chars.push(cSpan);
+          }
+          p.appendChild(wSpan);
+          if (wIdx < words.length - 1) {
+            p.appendChild(document.createTextNode(" "));
+          }
+        });
+      });
+
+      if (sources.length) sources[0].appendChild(caret);
+
+      return {
+        el,
+        scriptEl,
+        displayEl,
+        sublineEl,
+        signEl,
+        replayEl,
+        chars,
+        caret,
+        lastTipIndex: -1,
+        shownCount: 0,
+        typedFrac: 0
+      };
+    });
+
+    function resetTypingState() {
+      chapterStates.forEach((st) => {
+        st.typedFrac = 0;
+        st.shownCount = 0;
+        st.lastTipIndex = -1;
+        st.chars.forEach((c) => c.classList.remove("is-shown", "is-tip"));
+        st.caret.classList.remove("is-active");
+        if (st.sublineEl) st.sublineEl.classList.remove("is-shown");
+        if (st.signEl) st.signEl.classList.remove("is-shown");
+        if (st.replayEl) {
+          st.replayEl.classList.remove("is-shown");
+          st.replayEl.style.pointerEvents = "none";
+        }
+      });
+    }
+
+    function applyTypingVisual(st, frac) {
+      const total = st.chars.length;
+      if (!total) return;
+      const targetCount = Math.max(0, Math.min(total, Math.round(frac * total)));
+
+      if (targetCount !== st.shownCount) {
+        if (targetCount > st.shownCount) {
+          for (let i = st.shownCount; i < targetCount; i++) {
+            st.chars[i].classList.add("is-shown");
+          }
+        } else {
+          for (let i = targetCount; i < st.shownCount; i++) {
+            st.chars[i].classList.remove("is-shown", "is-tip");
+          }
+        }
+        st.shownCount = targetCount;
+      }
+
+      if (st.lastTipIndex >= 0) {
+        for (let j = Math.max(0, st.lastTipIndex - 2); j <= Math.min(total - 1, st.lastTipIndex); j++) {
+          if (j !== targetCount - 1) st.chars[j].classList.remove("is-tip");
+        }
+      }
+      if (targetCount > 0 && targetCount < total) {
+        const idx = targetCount - 1;
+        const chEl = st.chars[idx];
+        chEl.classList.add("is-tip");
+        chEl.after(st.caret);
+        st.caret.classList.add("is-active");
+        st.lastTipIndex = idx;
+      } else {
+        st.caret.classList.remove("is-active");
+        if (st.lastTipIndex >= 0 && st.lastTipIndex < total) {
+          st.chars[st.lastTipIndex].classList.remove("is-tip");
+        }
+        st.lastTipIndex = -1;
+      }
+
+      const done = frac >= 0.86;
+      if (st.sublineEl) st.sublineEl.classList.toggle("is-shown", done);
+      if (st.signEl) st.signEl.classList.toggle("is-shown", done);
+      if (st.replayEl) {
+        st.replayEl.classList.toggle("is-shown", frac >= 0.94);
+        st.replayEl.style.pointerEvents = frac >= 0.94 ? "auto" : "none";
+      }
+    }
+
+    // =========================================================================
+    //  THREE.JS — CREAM BOX + RED LID + WHITE RIBBON & SLOW-MO BOOM
+    // =========================================================================
+    const canvas = document.getElementById("world");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 4);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x04060d);
+    scene.fog = new THREE.FogExp2(0x04060e, 0.015);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    if ("environmentIntensity" in scene) scene.environmentIntensity = 0.56;
+    pmrem.dispose();
+
+    const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 140);
+
+    scene.add(new THREE.HemisphereLight(0xfffaf0, 0x1d2538, 0.92));
+    const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.95);
+    keyLight.position.set(4.6, 7.2, 6.4);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xbccff0, 0.72);
+    fillLight.position.set(-5.0, 3.0, 4.4);
+    scene.add(fillLight);
+
+    const backRim = new THREE.PointLight(0xffebd0, 11, 22);
+    backRim.position.set(-1.5, 2.8, -4.6);
+    scene.add(backRim);
+
+    const boomLight = new THREE.PointLight(0xffdca0, 0, 18, 1.25);
+    boomLight.position.set(0, 0.4, 0);
+    scene.add(boomLight);
+
+    function makePaperBump() {
+      const c = document.createElement("canvas");
+      c.width = c.height = 512;
+      const g = c.getContext("2d");
+      g.fillStyle = "#808080";
+      g.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 16000; i++) {
+        const v = 112 + Math.floor(Math.random() * 34);
+        g.fillStyle = `rgb(${v},${v},${v})`;
+        g.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(2, 2);
+      return t;
+    }
+
+    function drawFrontFoil(c) {
+      const w = c.width, h = c.height;
+      const g = c.getContext("2d");
+      g.clearRect(0, 0, w, h);
+
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+
+      g.fillStyle = "#9c1f29";
+      g.font = '500 42px "Cinzel", Georgia, serif';
+      g.fillText("HAPPY BIRTHDAY", w / 2, h * 0.34);
+
+      const nGrad = g.createLinearGradient(w * 0.16, h * 0.44, w * 0.84, h * 0.62);
+      nGrad.addColorStop(0, "#75121b");
+      nGrad.addColorStop(0.5, "#ab1f2b");
+      nGrad.addColorStop(1, "#6f1018");
+      g.fillStyle = nGrad;
+      g.font = '600 124px "Cinzel", Georgia, serif';
+      g.fillText("Muhammad", w / 2, h * 0.54);
+
+      g.fillStyle = "#5c252b";
+      g.font = 'italic 64px "Cormorant Garamond", Georgia, serif';
+      g.fillText("2 January", w / 2, h * 0.72);
+    }
+
+    const paperBump = makePaperBump();
+    const foilCanvas = document.createElement("canvas");
+    foilCanvas.width = 1024; foilCanvas.height = 820;
+    drawFrontFoil(foilCanvas);
+    const foilTex = new THREE.CanvasTexture(foilCanvas);
+    foilTex.colorSpace = THREE.SRGBColorSpace;
+    foilTex.anisotropy = maxAniso;
+
+    const makeCreamMat = () => new THREE.MeshPhysicalMaterial({
+      color: 0xf4ebd9,
+      roughness: 0.70,
+      metalness: 0.01,
+      bumpMap: paperBump,
+      bumpScale: 0.006,
+      sheen: 0.28,
+      sheenRoughness: 0.78,
+      sheenColor: new THREE.Color(0xfffaf0)
+    });
+
+    const makeRedLidMat = () => new THREE.MeshPhysicalMaterial({
+      color: 0xa11d28,
+      roughness: 0.58,
+      metalness: 0.04,
+      bumpMap: paperBump,
+      bumpScale: 0.007,
+      sheen: 0.52,
+      sheenRoughness: 0.62,
+      sheenColor: new THREE.Color(0xde5c64)
+    });
+
+    const makeWhiteRibbonMat = () => new THREE.MeshPhysicalMaterial({
+      color: 0xfbfaf6,
+      roughness: 0.30,
+      metalness: 0.05,
+      clearcoat: 0.30,
+      clearcoatRoughness: 0.28,
+      sheen: 0.85,
+      sheenRoughness: 0.36,
+      sheenColor: new THREE.Color(0xffffff)
+    });
+
+    function createSimpleBowLoopGeometry(length, width, thickness) {
+      const shape = new THREE.Shape();
+      shape.moveTo(0, -width * 0.22);
+      shape.quadraticCurveTo(length * 0.55, -width * 0.58, length, -width * 0.36);
+      shape.quadraticCurveTo(length * 1.05, 0, length, width * 0.36);
+      shape.quadraticCurveTo(length * 0.55, width * 0.58, 0, width * 0.22);
+      shape.closePath();
+
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth: thickness,
+        bevelEnabled: true,
+        bevelThickness: 0.012,
+        bevelSize: 0.012,
+        bevelSegments: 2
+      });
+      geo.rotateX(-Math.PI / 2);
+      return geo;
+    }
+
+    const BW = 2.0, BH = 1.72, BD = 2.0, WT = 0.10;
+    const giftGroup = new THREE.Group();
+    const boomParts = [];
+
+    function registerBoomPart(obj, vel, rotVel) {
+      const mats = [];
+      obj.traverse((child) => {
+        if (child.isMesh && child.material) {
+          mats.push({
+            mat: child.material,
+            baseOpacity: child.material.opacity ?? 1,
+            baseTransparent: child.material.transparent,
+            baseDepthWrite: child.material.depthWrite
+          });
+        }
+      });
+      boomParts.push({
+        obj,
+        originPos: obj.position.clone(),
+        originRot: obj.rotation.clone(),
+        vx: vel[0], vy: vel[1], vz: vel[2],
+        rx: rotVel[0], ry: rotVel[1], rz: rotVel[2],
+        mats
+      });
+      giftGroup.add(obj);
+    }
+
+    const frontWallGroup = new THREE.Group();
+    frontWallGroup.position.set(0, -0.08, BD / 2 - WT / 2);
+    frontWallGroup.add(new THREE.Mesh(new RoundedBoxGeometry(BW, BH, WT, 3, 0.024), makeCreamMat()));
+    const foilPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.76, 1.40),
+      new THREE.MeshBasicMaterial({ map: foilTex, transparent: true, opacity: 1, depthWrite: false })
+    );
+    foilPlane.position.set(0, 0.02, WT / 2 + 0.006);
+    frontWallGroup.add(foilPlane);
+    registerBoomPart(frontWallGroup, [0, 1.7, 5.2], [1.4, 0.35, -0.25]);
+
+    const backWall = new THREE.Mesh(new RoundedBoxGeometry(BW, BH, WT, 3, 0.024), makeCreamMat());
+    backWall.position.set(0, -0.08, -BD / 2 + WT / 2);
+    registerBoomPart(backWall, [0, 1.8, -5.2], [-1.35, -0.3, 0.25]);
+
+    const leftWall = new THREE.Mesh(new RoundedBoxGeometry(WT, BH, BD - 0.02, 3, 0.024), makeCreamMat());
+    leftWall.position.set(-BW / 2 + WT / 2, -0.08, 0);
+    registerBoomPart(leftWall, [-5.1, 1.85, 0], [0.25, -0.4, 1.5]);
+
+    const rightWall = new THREE.Mesh(new RoundedBoxGeometry(WT, BH, BD - 0.02, 3, 0.024), makeCreamMat());
+    rightWall.position.set(BW / 2 - WT / 2, -0.08, 0);
+    registerBoomPart(rightWall, [5.1, 1.85, 0], [-0.25, 0.4, -1.5]);
+
+    const bottomSlab = new THREE.Mesh(new RoundedBoxGeometry(BW - 0.04, 0.10, BD - 0.04, 2, 0.02), makeCreamMat());
+    bottomSlab.position.set(0, -0.08 - BH / 2 + 0.05, 0);
+    registerBoomPart(bottomSlab, [0, -3.4, -0.4], [0.7, 0.4, 0.35]);
+
+    const LW = BW + 0.14, LD = BD + 0.14, LH = 0.35;
+    const lidGroup = new THREE.Group();
+    lidGroup.position.set(0, 0.78, 0);
+
+    const lidSlab = new THREE.Mesh(new RoundedBoxGeometry(LW, LH, LD, 4, 0.032), makeRedLidMat());
+    lidSlab.position.y = 0.05;
+    lidGroup.add(lidSlab);
+
+    const ribX = new THREE.Mesh(new RoundedBoxGeometry(LW + 0.024, LH + 0.024, 0.24, 2, 0.012), makeWhiteRibbonMat());
+    ribX.position.y = 0.054;
+    const ribZ = new THREE.Mesh(new RoundedBoxGeometry(0.24, LH + 0.024, LD + 0.024, 2, 0.012), makeWhiteRibbonMat());
+    ribZ.position.y = 0.054;
+    lidGroup.add(ribX, ribZ);
+
+    const bowY = 0.054 + LH / 2 + 0.012;
+    const knot = new THREE.Mesh(new RoundedBoxGeometry(0.22, 0.072, 0.22, 3, 0.024), makeWhiteRibbonMat());
+    knot.position.y = bowY + 0.028;
+    lidGroup.add(knot);
+
+    const loopGeo = createSimpleBowLoopGeometry(0.54, 0.28, 0.038);
+    const loopL = new THREE.Mesh(loopGeo, makeWhiteRibbonMat());
+    loopL.position.set(-0.07, bowY + 0.008, 0);
+    loopL.rotation.set(0.05, Math.PI, -0.04);
+
+    const loopR = new THREE.Mesh(loopGeo, makeWhiteRibbonMat());
+    loopR.position.set(0.07, bowY + 0.008, 0);
+    loopR.rotation.set(0.05, 0, 0.04);
+
+    lidGroup.add(loopL, loopR);
+    registerBoomPart(lidGroup, [0.15, 6.2, -0.45], [-1.75, 1.35, 0.45]);
+
+    scene.add(giftGroup);
+
+    function makeShadowTex() {
+      const c = document.createElement("canvas");
+      c.width = c.height = 256;
+      const g = c.getContext("2d");
+      const r = g.createRadialGradient(128, 128, 14, 128, 128, 124);
+      r.addColorStop(0, "rgba(0, 0, 0, 0.85)");
+      r.addColorStop(0.5, "rgba(216, 186, 125, 0.06)");
+      r.addColorStop(1, "rgba(0, 0, 0, 0)");
+      g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(c);
+    }
+    const shadowPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(4.8, 4.8),
+      new THREE.MeshBasicMaterial({ map: makeShadowTex(), transparent: true, opacity: 1, depthWrite: false })
+    );
+    shadowPlane.rotation.x = -Math.PI / 2;
+    shadowPlane.position.y = -1.04;
+    scene.add(shadowPlane);
+
+    const shockMat = new THREE.MeshBasicMaterial({
+      color: 0xf4d898, transparent: true, opacity: 0, side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    const shockRing = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.62, 64), shockMat);
+    shockRing.position.set(0, 0.15, 0);
+    scene.add(shockRing);
+
+    function makeHaloTex() {
+      const c = document.createElement("canvas");
+      c.width = c.height = 256;
+      const g = c.getContext("2d");
+      const r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+      r.addColorStop(0, "rgba(255, 240, 200, 0.95)");
+      r.addColorStop(0.32, "rgba(216, 186, 125, 0.44)");
+      r.addColorStop(1, "rgba(216, 186, 125, 0)");
+      g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(c);
+    }
+    const flashMat = new THREE.SpriteMaterial({
+      map: makeHaloTex(), transparent: true, opacity: 0,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    const flashSprite = new THREE.Sprite(flashMat);
+    flashSprite.position.set(0, 0.15, 0);
+    scene.add(flashSprite);
+
+    const starCount = 1150;
+    const starPos = new Float32Array(starCount * 3);
+    const starCol = new Float32Array(starCount * 3);
+    const starPal = [new THREE.Color(0xffffff), new THREE.Color(0xe8d09e), new THREE.Color(0xb2c8eb)];
+    for (let i = 0; i < starCount; i++) {
+      starPos[i * 3] = (Math.random() - 0.5) * 34;
+      starPos[i * 3 + 1] = (Math.random() - 0.5) * 26;
+      starPos[i * 3 + 2] = 12 - Math.random() * 72;
+      const c = starPal[i % starPal.length];
+      starCol[i * 3] = c.r; starCol[i * 3 + 1] = c.g; starCol[i * 3 + 2] = c.b;
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+    starGeo.setAttribute("color", new THREE.BufferAttribute(starCol, 3));
+    scene.add(new THREE.Points(
+      starGeo,
+      new THREE.PointsMaterial({ size: 0.056, vertexColors: true, transparent: true, opacity: 0.72, depthWrite: false })
+    ));
+
+    const confettiCount = 290;
+    const confettiColors = [0xf4ebd9, 0xa8202c, 0xffffff, 0xd8ba7d, 0xeadac0, 0xc98f87];
+    const confGeo = new THREE.PlaneGeometry(0.13, 0.065);
+    const confetti = [];
+    for (let i = 0; i < confettiCount; i++) {
+      const m = new THREE.Mesh(
+        confGeo,
+        new THREE.MeshStandardMaterial({
+          color: confettiColors[i % confettiColors.length],
+          roughness: 0.25,
+          metalness: 0.65,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0
+        })
+      );
+      const theta = Math.random() * Math.PI * 2;
+      const elev = (Math.random() - 0.15) * Math.PI * 0.75;
+      const speed = 1.9 + Math.random() * 3.8;
+      confetti.push({
+        mesh: m,
+        vx: Math.cos(theta) * Math.cos(elev) * speed,
+        vy: 1.6 + Math.abs(Math.sin(elev)) * speed * 1.15,
+        vz: Math.sin(theta) * Math.cos(elev) * speed * 0.85,
+        rx: (Math.random() - 0.5) * 4.2,
+        ry: (Math.random() - 0.5) * 4.2,
+        rz: (Math.random() - 0.5) * 4.2,
+        sway: Math.random() * Math.PI * 2,
+        delay: Math.random() * 0.18
+      });
+      scene.add(m);
+    }
+
+    const sparkCount = 160;
+    const sparkPos = new Float32Array(sparkCount * 3);
+    const sparkVel = [];
+    for (let i = 0; i < sparkCount; i++) {
+      sparkPos[i * 3] = 0; sparkPos[i * 3 + 1] = 0.15; sparkPos[i * 3 + 2] = 0;
+      const a = Math.random() * Math.PI * 2;
+      const e = (Math.random() - 0.35) * Math.PI;
+      const s = 1.8 + Math.random() * 4.5;
+      sparkVel.push({
+        x: Math.cos(a) * Math.cos(e) * s,
+        y: Math.sin(e) * s + 1.2,
+        z: Math.sin(a) * Math.cos(e) * s
+      });
+    }
+    const sparkGeo = new THREE.BufferGeometry();
+    sparkGeo.setAttribute("position", new THREE.BufferAttribute(sparkPos, 3));
+    const sparkMat = new THREE.PointsMaterial({
+      size: 0.095, color: 0xf6de9f, transparent: true, opacity: 0,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    scene.add(new THREE.Points(sparkGeo, sparkMat));
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        drawFrontFoil(foilCanvas);
+        foilTex.needsUpdate = true;
+      });
+    }
+
+    // ---------- DOM REFS & TRUE 3D FULLSCREEN PROJECTION METRICS ----------
+    const introCue = document.getElementById("introCue");
+    const scrollHint = document.getElementById("scrollHint");
+    const scrollSpacer = document.getElementById("scroll-spacer");
+    const storyOverlay = document.getElementById("story-overlay");
+    const progressLine = document.getElementById("progressLine");
+    const soundToggle = document.getElementById("soundToggle");
+    const replayBtn = document.getElementById("replayBtn");
+    const bgm = document.getElementById("bgm");
+
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
+    let isWide = false;
+    let baseCamZ = 6.2;
+    let baseCamY = 1.0;
+    let focalPx = 800;
+    let cardWorldW = 2.1;
+
+    let state = "closed"; // closed | exploding | story
+    let boomStartMs = 0;
+    let matsPrepared = false;
+    let targetScroll = 0;
+    let smoothScroll = 0;
+    let storyUnlocked = false;
+    let lastFrameMs = performance.now();
+
+    // Clean Music Toggle State
+    let wantPlaying = false;
+    let userMuted = false;
+    let playReqId = 0;
+
+    function applyLayout() {
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+      const aspect = vw / Math.max(1, vh);
+      isWide = aspect >= 1.05;
+
+      renderer.setSize(vw, vh);
+      camera.aspect = aspect;
+      camera.fov = isWide ? 42 : 50;
+      baseCamZ = isWide ? 6.2 : (aspect < 0.72 ? 7.0 : 6.4);
+      baseCamY = isWide ? 1.02 : 0.95;
+      camera.updateProjectionMatrix();
+
+      focalPx = (vh * 0.5) / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+      const visH = 2 * baseCamZ * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+      const visW = visH * aspect;
+
+      const desiredPxW = isWide
+        ? Math.min(vw * 0.25, vh * 0.45)
+        : Math.min(vw * 0.60, vh * 0.42);
+      cardWorldW = (desiredPxW * baseCamZ) / focalPx;
+
+      tunnelEntries.forEach((entry) => {
+        const c = entry.card;
+        entry.targetPos.x = (isWide ? c.fxDesk : c.fxMob) * visW;
+        entry.targetPos.y = (isWide ? c.fyDesk : c.fyMob) * visH;
+        entry.targetPos.z = c.z;
+      });
+
+      if (state === "closed") {
+        camera.position.set(0, baseCamY, baseCamZ);
+        camera.lookAt(0, 0.04, 0);
+      }
+    }
+
+    const CHAPTER_WINDOWS = [
+      { start: -0.1, inEnd: 0.0, holdEnd: 0.11, end: 0.19, typeEnd: 0.08 },
+      { start: 0.17, inEnd: 0.22, holdEnd: 0.32, end: 0.38, typeEnd: 0.29 },
+      { start: 0.35, inEnd: 0.40, holdEnd: 0.50, end: 0.56, typeEnd: 0.47 },
+      { start: 0.53, inEnd: 0.58, holdEnd: 0.67, end: 0.73, typeEnd: 0.64 },
+      { start: 0.70, inEnd: 0.75, holdEnd: 0.83, end: 0.88, typeEnd: 0.80 },
+      { start: 0.86, inEnd: 0.91, holdEnd: 1.2, end: 1.5, typeEnd: 0.96 }
+    ];
+
+    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+    const easeInCubic = (x) => x * x * x;
+    const easeInOutCubic = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+
+    function updateChapters(scroll, boomElapsed, dtSec) {
+      chapterStates.forEach((st, i) => {
+        const w = CHAPTER_WINDOWS[i];
+        let op = 0;
+        let offsetY = 0;
+        let headingProg = 0;
+        let inView = false;
+
+        if (i === 0) {
+          const introFade = easeOutCubic(clamp01((boomElapsed - 0.62) / 0.85));
+          headingProg = introFade;
+          if (scroll <= w.holdEnd) {
+            op = introFade;
+            offsetY = (1 - introFade) * 34 - (scroll / Math.max(0.01, w.holdEnd)) * 18;
+            inView = boomElapsed > 0.72;
+          } else if (scroll <= w.end) {
+            const u = easeInCubic(clamp01((scroll - w.holdEnd) / (w.end - w.holdEnd)));
+            op = (1 - u) * introFade;
+            offsetY = -18 - u * 54;
+            inView = true;
+          } else {
+            offsetY = -72;
+          }
+        } else if (scroll >= w.start && scroll <= w.end) {
+          inView = true;
+          if (scroll < w.inEnd) {
+            const u = easeOutCubic(clamp01((scroll - w.start) / Math.max(0.001, w.inEnd - w.start)));
+            op = u;
+            headingProg = u;
+            offsetY = (1 - u) * 58;
+          } else if (scroll <= w.holdEnd) {
+            const driftU = (scroll - w.inEnd) / Math.max(0.001, w.holdEnd - w.inEnd);
+            op = 1;
+            headingProg = 1;
+            offsetY = 6 - driftU * 26;
+          } else {
+            const u = easeInCubic(clamp01((scroll - w.holdEnd) / Math.max(0.001, w.end - w.holdEnd)));
+            op = 1 - u;
+            headingProg = 1;
+            offsetY = -20 - u * 54;
+          }
+        }
+
+        if (i === 0 && boomElapsed > 0.75) {
+          const autoHero = clamp01((boomElapsed - 0.85) / 3.4);
+          st.typedFrac = Math.max(st.typedFrac, autoHero);
+        } else if (inView) {
+          const scrollTarget = clamp01((scroll - w.start) / Math.max(0.001, w.typeEnd - w.start));
+          if (scrollTarget > st.typedFrac) {
+            st.typedFrac = Math.min(1, st.typedFrac + Math.max(dtSec * 0.48, (scrollTarget - st.typedFrac) * 0.35));
+          } else if (op > 0.65 && st.typedFrac < 1) {
+            st.typedFrac = Math.min(1, st.typedFrac + dtSec * 0.30);
+          }
+        } else if (scroll < w.start - 0.04) {
+          st.typedFrac = 0;
+        }
+
+        applyTypingVisual(st, st.typedFrac);
+
+        if (st.scriptEl) {
+          st.scriptEl.style.opacity = headingProg.toFixed(3);
+          st.scriptEl.style.transform = `translateY(${((1 - headingProg) * 14).toFixed(1)}px)`;
+          st.scriptEl.style.filter = headingProg < 0.99 ? `blur(${((1 - headingProg) * 5).toFixed(1)}px)` : "none";
+        }
+        if (st.displayEl) {
+          const ls = 0.08 + (1 - headingProg) * 0.11;
+          st.displayEl.style.opacity = headingProg.toFixed(3);
+          st.displayEl.style.letterSpacing = `${ls.toFixed(3)}em`;
+          st.displayEl.style.transform = `translateY(${((1 - headingProg) * 18).toFixed(1)}px)`;
+        }
+
+        st.el.style.opacity = op.toFixed(3);
+        st.el.style.transform = `translate(-50%, calc(-50% + ${offsetY.toFixed(1)}px))`;
+      });
+    }
+
+    function prepareTransparentBoom() {
+      if (matsPrepared) return;
+      matsPrepared = true;
+      boomParts.forEach((p) => {
+        p.mats.forEach((entry) => {
+          entry.mat.transparent = true;
+          entry.mat.depthWrite = false;
+          entry.mat.needsUpdate = true;
+        });
+      });
+    }
+
+    function setMusicVisual(playing) {
+      soundToggle.classList.toggle("is-playing", playing);
+      soundToggle.setAttribute("aria-pressed", playing ? "true" : "false");
+    }
+
+    function startMusic() {
+      const reqId = ++playReqId;
+      wantPlaying = true;
+      userMuted = false;
+      setMusicVisual(true);
+      const p = bgm.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          if (reqId !== playReqId || !wantPlaying) {
+            bgm.pause();
+            return;
+          }
+          setMusicVisual(true);
+        }).catch((err) => {
+          if (reqId === playReqId) {
+            wantPlaying = false;
+            setMusicVisual(false);
+            console.info("[Birthday] Audio could not start — check assets/audio/bgm.mp3", err);
+          }
+        });
+      }
+    }
+
+    function stopMusic() {
+      playReqId++;
+      wantPlaying = false;
+      userMuted = true;
+      bgm.pause();
+      setMusicVisual(false);
+    }
+
+    function toggleMusic() {
+      if (!bgm.paused || wantPlaying) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    }
+
+    bgm.addEventListener("play", () => {
+      if (wantPlaying) setMusicVisual(true);
+    });
+    bgm.addEventListener("pause", () => {
+      setMusicVisual(false);
+      if (!bgm.ended) wantPlaying = false;
+    });
+    bgm.addEventListener("error", () => {
+      wantPlaying = false;
+      setMusicVisual(false);
+    });
+
+    function resetToGift() {
+      state = "closed";
+      storyUnlocked = false;
+      matsPrepared = false;
+      targetScroll = 0;
+      smoothScroll = 0;
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+      document.body.classList.add("is-closed");
+      scrollSpacer.classList.remove("active");
+      storyOverlay.classList.remove("active");
+      tunnelStage.classList.remove("active");
+      progressLine.classList.remove("show");
+      progressLine.style.width = "0%";
+      scrollHint.classList.remove("show", "gone");
+      introCue.classList.remove("hide");
+      resetTypingState();
+
+      chapterStates.forEach((st) => { st.el.style.opacity = "0"; });
+      tunnelEntries.forEach((e) => { e.el.style.opacity = "0"; });
+
+      giftGroup.visible = true;
+      giftGroup.scale.setScalar(1);
+      giftGroup.position.set(0, 0, 0);
+      shadowPlane.visible = true;
+      shadowPlane.material.opacity = 1;
+      shockMat.opacity = 0;
+      flashMat.opacity = 0;
+      sparkMat.opacity = 0;
+      boomLight.intensity = 0;
+
+      boomParts.forEach((p) => {
+        p.obj.position.copy(p.originPos);
+        p.obj.rotation.copy(p.originRot);
+        p.mats.forEach((entry) => {
+          entry.mat.transparent = entry.baseTransparent;
+          entry.mat.depthWrite = entry.baseDepthWrite;
+          entry.mat.opacity = entry.baseOpacity;
+          entry.mat.needsUpdate = true;
+        });
+      });
+
+      confetti.forEach((c) => { c.mesh.material.opacity = 0; });
+      camera.position.set(0, baseCamY, baseCamZ);
+      camera.lookAt(0, 0.04, 0);
+    }
+
+    function triggerBoom() {
+      if (state !== "closed") return;
+      state = "exploding";
+      boomStartMs = performance.now();
+      introCue.classList.add("hide");
+      if (!userMuted) startMusic();
+    }
+
+    window.addEventListener("pointerdown", (e) => {
+      if (state !== "closed") return;
+      if (e.target && e.target.closest && e.target.closest("#soundToggle")) return;
+      triggerBoom();
+    });
+
+    soundToggle.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+    });
+
+    soundToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (e.detail > 0) soundToggle.blur();
+      toggleMusic();
+    });
+
+    replayBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      resetToGift();
+    });
+
+    window.addEventListener("scroll", () => {
+      if (!storyUnlocked) return;
+      const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      targetScroll = clamp01(window.scrollY / maxS);
+      progressLine.style.width = `${targetScroll * 100}%`;
+      if (targetScroll > 0.025) scrollHint.classList.add("gone");
+    }, { passive: true });
+
+    applyLayout();
+    window.addEventListener("resize", applyLayout);
+
+    // Reusable vectors for zero-GC 3D-to-screen projection
+    const worldVec = new THREE.Vector3();
+    const camSpaceVec = new THREE.Vector3();
+    const ndcVec = new THREE.Vector3();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const nowMs = performance.now();
+      const dtSec = Math.min(0.05, (nowMs - lastFrameMs) * 0.001);
+      lastFrameMs = nowMs;
+      const t = nowMs * 0.001;
+
+      if (state === "closed") {
+        giftGroup.rotation.y = 0.28 + Math.sin(t * 0.42) * 0.16;
+        giftGroup.position.y = Math.sin(t * 1.15) * 0.055;
+        shadowPlane.scale.setScalar(1 - Math.sin(t * 1.15) * 0.05);
+      } else {
+        const dt = (nowMs - boomStartMs) * 0.001;
+
+        if (dt < 0.32) {
+          const k = dt / 0.32;
+          const shake = Math.sin(dt * 92) * 0.032 * k;
+          giftGroup.scale.set(1 + 0.03 * k, 1 - 0.075 * k, 1 + 0.03 * k);
+          giftGroup.position.set(shake, -0.045 * k, 0);
+          boomLight.intensity = k * 14;
+        } else {
+          prepareTransparentBoom();
+          const b = dt - 0.32;
+
+          const ringP = easeOutCubic(clamp01(b / 1.1));
+          shockRing.scale.setScalar(0.6 + ringP * 11.5);
+          shockRing.lookAt(camera.position);
+          shockMat.opacity = (1 - ringP) * 0.65;
+
+          const flashP = easeOutCubic(clamp01(b / 0.85));
+          flashSprite.scale.setScalar(2.4 + flashP * 8.5);
+          flashMat.opacity = Math.max(0, (1 - flashP) * 0.78);
+          boomLight.intensity = Math.max(0, (1 - flashP) * 24);
+
+          if (b < 1.55) {
+            const drag = 1 - Math.exp(-b * 1.45);
+            const fade = easeInCubic(clamp01((b - 0.25) / 1.15));
+            giftGroup.scale.setScalar(1);
+            giftGroup.position.set(0, 0, 0);
+            shadowPlane.material.opacity = Math.max(0, 1 - b * 1.8);
+
+            boomParts.forEach((p) => {
+              p.obj.position.set(
+                p.originPos.x + p.vx * drag * 1.75,
+                p.originPos.y + p.vy * drag * 1.65 - b * b * 0.48,
+                p.originPos.z + p.vz * drag * 1.75
+              );
+              p.obj.rotation.set(
+                p.originRot.x + p.rx * b * 1.2,
+                p.originRot.y + p.ry * b * 1.2,
+                p.originRot.z + p.rz * b * 1.2
+              );
+              p.mats.forEach((entry) => {
+                entry.mat.opacity = Math.max(0, (1 - fade) * entry.baseOpacity);
+              });
+            });
+          } else {
+            giftGroup.visible = false;
+            shadowPlane.visible = false;
+          }
+
+          confetti.forEach((c) => {
+            const age = b - c.delay;
+            if (age <= 0) return;
+            const spread = 1 - Math.exp(-age * 0.72);
+            c.mesh.position.set(
+              c.vx * spread * 1.95 + Math.sin(t * 1.1 + c.sway) * 0.24,
+              0.25 + c.vy * spread * 1.65 - age * age * 0.085,
+              c.vz * spread * 1.85
+            );
+            c.mesh.rotation.x += c.rx * 0.009;
+            c.mesh.rotation.y += c.ry * 0.009;
+            c.mesh.rotation.z += c.rz * 0.009;
+            const fadeIn = clamp01(age / 0.25);
+            const fadeOut = 1 - clamp01((age - 3.6) / 3.2);
+            c.mesh.material.opacity = fadeIn * fadeOut * 0.92;
+          });
+
+          const posAttr = sparkGeo.attributes.position;
+          sparkMat.opacity = Math.max(0, 1 - clamp01((b - 0.5) / 2.6)) * 0.9;
+          for (let i = 0; i < sparkCount; i++) {
+            const sDrag = 1 - Math.exp(-b * 1.1);
+            posAttr.setXYZ(
+              i,
+              sparkVel[i].x * sDrag * 1.65,
+              0.15 + sparkVel[i].y * sDrag * 1.4 - b * b * 0.22,
+              sparkVel[i].z * sDrag * 1.65
+            );
+          }
+          posAttr.needsUpdate = true;
+
+          // Smooth camera travel down the fullscreen 3D starry corridor
+          smoothScroll += (targetScroll - smoothScroll) * 0.068;
+          const camZ = baseCamZ - smoothScroll * 40.8;
+          const swayAmp = isWide ? 0.55 : 0.16;
+          const camX = Math.sin(smoothScroll * Math.PI * 2.0) * swayAmp;
+          const camY = baseCamY * (1 - clamp01(b / 1.4)) + Math.sin(t * 0.55) * 0.04;
+          camera.position.set(camX, camY, camZ);
+          camera.lookAt(camX * 0.28, 0.02, camZ - 12);
+          camera.updateMatrixWorld();
+
+          if (b > 0.34 && !tunnelStage.classList.contains("active")) {
+            tunnelStage.classList.add("active");
+            storyOverlay.classList.add("active");
+          }
+
+          // TRUE 3D SPACE PROJECTION across entire viewport directly behind transparent text
+          tunnelEntries.forEach((entry, i) => {
+            const u = clamp01((b - (0.34 + i * 0.12)) / 1.75);
+            if (u <= 0) {
+              entry.el.style.opacity = "0";
+              return;
+            }
+
+            const drift = easeInOutCubic(u);
+            const rise = easeOutCubic(Math.min(1, u * 1.45));
+            const arcY = Math.sin(Math.min(1, u) * Math.PI) * 0.85 * (1 - drift * 0.4);
+
+            const wx = entry.targetPos.x * drift;
+            const wy = 0.08 + (entry.targetPos.y - 0.08) * drift + arcY + Math.sin(t * 0.95 + entry.phase) * 0.14 * drift;
+            const wz = entry.targetPos.z * drift;
+
+            worldVec.set(wx, wy, wz);
+            camSpaceVec.copy(worldVec).applyMatrix4(camera.matrixWorldInverse);
+            const relZ = -camSpaceVec.z;
+
+            if (relZ <= 1.2 || relZ > 48) {
+              entry.el.style.opacity = "0";
+              return;
+            }
+
+            ndcVec.copy(worldVec).project(camera);
+            const sx = (ndcVec.x * 0.5 + 0.5) * vw;
+            const sy = (-ndcVec.y * 0.5 + 0.5) * vh;
+
+            const pxW = (cardWorldW * focalPx) / relZ;
+            const scale = (pxW / 260) * (0.12 + rise * 0.88);
+
+            const nearFade = clamp01((relZ - 2.0) / 2.2);
+            const farFade = 0.36 + 0.64 * clamp01((32 - relZ) / 20);
+            const opacity = nearFade * farFade * clamp01(u * 2.0) * 0.96;
+
+            const ry = entry.rotY * drift + Math.sin(t * 0.42 + entry.phase) * 4.8 * drift;
+            const rz = entry.rotZ * drift + Math.cos(t * 0.48 + entry.phase) * 1.5 * drift;
+            const rx = Math.sin(t * 0.36 + entry.phase) * 1.6 * drift;
+
+            entry.el.style.opacity = opacity.toFixed(3);
+            entry.el.style.zIndex = String(Math.round(1000 - relZ * 14));
+            entry.el.style.transform =
+              `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%) perspective(950px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+          });
+
+          updateChapters(smoothScroll, b, dtSec);
+
+          if (b > 1.45 && !storyUnlocked) {
+            storyUnlocked = true;
+            state = "story";
+            document.body.classList.remove("is-closed");
+            scrollSpacer.classList.add("active");
+            progressLine.classList.add("show");
+            scrollHint.classList.add("show");
+          }
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
